@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.7.4 (2026-11-30)
+
+Scale-to-zero / branch-isolation fix for the schema diff.
+
+- **The SCM view's background schema diff no longer re-wakes Lakebase compute for an unchanged schema.** A schema diff runs `pg_dump`, which opens a Postgres connection and resumes the compute for the branch AND its comparison tier. The always-visible Schema Changes view auto-ran that dump on a cache miss, and branch/env switches (`clearCache`) plus the 10-minute cache TTL made it re-fire with no user action — keeping feature/staging/production compute warm, which conflicts with scale-to-zero and branch isolation. The background auto-compare now runs **only when migration files have actually advanced** (or the branch was never dumped); a sticky last-dump record survives `clearCache` so an unchanged schema is never re-dumped, and the view still renders the last known diff. Explicit user refreshes are unchanged. (Control-plane tree / graph / status refreshes never opened a database connection and never woke compute.)
+
+## 0.7.3 (2026-10-23)
+
+- **chore(deps): bump `@databricks-solutions/lakebase-scm-utils` `0.3.2` -> `0.3.8`.**
+
+## 0.7.2 (2026-10-16)
+
+- **chore(deps): bump `@databricks-solutions/lakebase-scm-utils` `0.3.1` -> `0.3.2`** — Alembic `uv run` fallback for a never-synced uv project; Playwright self-allocates a free port.
+
+## 0.7.1 (2026-10-13)
+
+- **chore(deps): bump `@databricks-solutions/lakebase-scm-utils` `0.3.0` -> `0.3.1`** — the scaffold commits a registry-normalized `client/package-lock.json`.
+
 ## 0.7.0 (2026-10-13)
 
 .NET (ASP.NET Core) projects, with EF Core or Flyway migrations. Repoints bundled `@databricks-solutions/lakebase-scm-utils` `0.2.51` -> `0.3.0`, which adds the .NET substrate.
