@@ -72,4 +72,48 @@ describe("equivalence: schema diff", () => {
     // ISO 8601 sanity
     assert.match(result.timestamp, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/);
   });
+
+  // Scale-to-zero / branch isolation: a schema diff runs pg_dump, which wakes
+  // the branch + comparison-tier compute. The SCM view's BACKGROUND auto path
+  // must not re-wake an unchanged schema (branch/env churn, the 10-min TTL).
+  it("autoCompareNeeded – a branch never dumped needs a compare", () => {
+    assert.strictEqual(schemaDiff.autoCompareNeeded("br-new"), true);
+  });
+
+  it("autoCompareNeeded – false once dumped and migrations have not advanced; sticky diff survives clearCache", async () => {
+    stubSubstrate("getSchemaDiff", {
+      branchName: "br-feature",
+      timestamp: "2026-05-01T00:00:00Z",
+      added: [],
+      removed: [],
+      modified: [],
+    });
+
+    // The planted workspace has no migration dir, so getLatestMigrationMtime()
+    // is 0 and stays 0 — modelling "migrations unchanged since the last dump".
+    await schemaDiff.compareBranchSchemas("br-feature", true);
+
+    // Already dumped, migrations unchanged → the auto path must NOT re-dump.
+    assert.strictEqual(schemaDiff.autoCompareNeeded("br-feature"), false);
+    assert.ok(schemaDiff.getCachedDiff("br-feature"), "diff is cached after a dump");
+
+    // clearCache() (branch/env churn) wipes the live cache but MUST leave the
+    // sticky record so the auto path still skips the re-dump and the panel can
+    // render the last known diff instead of blanking.
+    schemaDiff.clearCache();
+    assert.strictEqual(
+      schemaDiff.getCachedDiff("br-feature"),
+      undefined,
+      "live cache is cleared",
+    );
+    assert.strictEqual(
+      schemaDiff.autoCompareNeeded("br-feature"),
+      false,
+      "sticky record survives clearCache → no re-wake",
+    );
+    assert.ok(
+      schemaDiff.getLastKnownDiff("br-feature"),
+      "last known diff survives clearCache for display",
+    );
+  });
 });

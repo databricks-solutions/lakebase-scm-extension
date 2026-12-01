@@ -55,6 +55,18 @@ export class SchemaDiffService {
   private lakebaseService: LakebaseService;
   /** Per-branch cache: branchId → { result, migrationMtime, createdAt } */
   private cache: Map<string, BranchCacheEntry> = new Map();
+  /**
+   * Sticky per-branch record of the LAST successful dump — deliberately NOT
+   * wiped by clearCache(). A schema diff runs pg_dump, which opens a Postgres
+   * connection and WAKES the Lakebase compute (the feature branch AND its
+   * comparison tier). Branch/env churn clears `cache` and would otherwise make
+   * the always-visible SCM view's background auto-compare re-wake those
+   * endpoints on every refresh. This record lets the auto path (a) skip the
+   * dump when migrations have not advanced since the last dump for the branch
+   * (honoring scale-to-zero / branch isolation — see autoCompareNeeded) and
+   * (b) still render the last known diff so the panel is not blanked.
+   */
+  private lastDumpByBranch: Map<string, BranchCacheEntry> = new Map();
 
   private static readonly CACHE_MAX_AGE_MS = 10 * 60 * 1000;
 
@@ -118,6 +130,37 @@ export class SchemaDiffService {
   clearCache(branchId?: string): void {
     if (branchId) { this.cache.delete(branchId); }
     else { this.cache.clear(); }
+    // lastDumpByBranch is intentionally NOT cleared here — it is the sticky
+    // record the auto path uses to avoid re-waking compute for an unchanged
+    // schema. Every real dump (compareBranchSchemas) refreshes it, so it never
+    // goes stale beyond "last thing we actually read from the database".
+  }
+
+  /**
+   * Whether the SCM view's BACKGROUND auto-compare should run a fresh dump.
+   * True only when this branch has never been dumped, or its migration files
+   * have advanced since the last dump — so an unchanged schema never triggers
+   * a pg_dump (which would wake the branch + comparison-tier compute). Explicit
+   * user refreshes bypass this by calling compareBranchSchemas(force=true)
+   * directly; this gate applies ONLY to the automatic, non-user path.
+   */
+  autoCompareNeeded(branchId?: string): boolean {
+    if (!branchId) { branchId = this.getCurrentBranchId(); }
+    if (!branchId) { return true; } // unconfigured → harmless no-op compare (no DB hit)
+    const last = this.lastDumpByBranch.get(branchId);
+    if (!last) { return true; } // never dumped this branch
+    return this.getLatestMigrationMtime() > last.migrationMtime;
+  }
+
+  /**
+   * The last successful diff for a branch, surviving clearCache(). Used by the
+   * auto path to render a panel while skipping a needless re-dump.
+   */
+  getLastKnownDiff(branchId?: string): SchemaDiffResult | undefined {
+    if (!branchId) { branchId = this.getCurrentBranchId(); }
+    if (!branchId) { return undefined; }
+    const last = this.lastDumpByBranch.get(branchId);
+    return last && !last.result.error ? last.result : undefined;
   }
 
   private getCurrentBranchId(): string | undefined {
@@ -274,11 +317,15 @@ export class SchemaDiffService {
     }
 
     if (!result.error) {
-      this.cache.set(branchId, {
+      const entry: BranchCacheEntry = {
         result,
         migrationMtime: this.getLatestMigrationMtime(),
         createdAt: Date.now(),
-      });
+      };
+      this.cache.set(branchId, entry);
+      // Refresh the sticky record so the auto path can skip re-waking compute
+      // until migrations advance again (survives clearCache).
+      this.lastDumpByBranch.set(branchId, entry);
     }
     return result;
   }

@@ -637,16 +637,26 @@ export class SchemaScmProvider {
    * or no LAKEBASE_BRANCH_ID, returns [] so the count simply reads 0.
    */
   private buildSchemaItemsFromDiff(): vscode.SourceControlResourceState[] {
-    const diff = this.schemaDiffService.getCachedDiff();
+    let diff = this.schemaDiffService.getCachedDiff();
     if (!diff) {
-      if (!this.schemaDiffInFlight) {
-        this.schemaDiffInFlight = true;
-        this.schemaDiffService.compareBranchSchemas()
-          .then(result => { if (result && !result.error) { this.refresh(); } })
-          .catch(() => { /* ignore */ })
-          .finally(() => { this.schemaDiffInFlight = false; });
+      // Only kick a fresh BACKGROUND dump when migrations have actually
+      // advanced (or this branch was never dumped). A dump wakes the Lakebase
+      // compute for the branch AND its comparison tier, so branch/env churn or
+      // the 10-min TTL must NOT re-wake an unchanged schema (scale-to-zero /
+      // branch isolation). When we skip, render the last known diff so the
+      // panel is not blanked. Explicit user refreshes still force a dump.
+      if (this.schemaDiffService.autoCompareNeeded()) {
+        if (!this.schemaDiffInFlight) {
+          this.schemaDiffInFlight = true;
+          this.schemaDiffService.compareBranchSchemas()
+            .then(result => { if (result && !result.error) { this.refresh(); } })
+            .catch(() => { /* ignore */ })
+            .finally(() => { this.schemaDiffInFlight = false; });
+        }
+        return [];
       }
-      return [];
+      diff = this.schemaDiffService.getLastKnownDiff();
+      if (!diff) { return []; }
     }
     if (diff.error) { return []; }
     const items: vscode.SourceControlResourceState[] = [];
