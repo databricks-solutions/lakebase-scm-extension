@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.5 (2026-12-10)
+
+Repository and CI readiness; no change to the extension's runtime behavior.
+
+- **Labs-readiness tooling:** Biome lint (lint-only) plus a lint CI step; a Node-safe c8 coverage config with a Codecov basis; Dependabot, CodeQL, and a gitleaks deep-history secret scan (`.gitleaks.toml` allowlists the synthetic CI-secret test fixtures and built-artifact history); a generated `THIRD-PARTY-NOTICES.md`; OSS meta (CONTRIBUTING / SECURITY / CODE_OF_CONDUCT / issue + PR templates); and a CD workflow that attaches the `.vsix` to the GitHub release on a `v*` tag.
+- **README:** a short section on how the extension (the SCM / schema-diff / PR surface) relates to the Consort dashboard (run state).
+
 ## 0.7.4 (2026-11-30)
 
 Scale-to-zero / branch-isolation fix for the schema diff.
