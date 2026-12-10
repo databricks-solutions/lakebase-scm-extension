@@ -1,0 +1,48 @@
+name: Publish VSIX
+
+# Tag-driven packaging. On a `v*` tag, build the extension and attach its `.vsix`
+# to the GitHub release. The `.vsix` on the release IS the distribution channel for
+# this extension (users Install from VSIX), so this is the CD step. Publishing to
+# the VS Code Marketplace is an optional, gated step at the bottom.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --ignore-scripts
+
+      # `npm run package` runs `vscode:prepublish` (webpack production build) then
+      # `vsce package`, producing lakebase-scm-extension-<version>.vsix.
+      - name: Build and package the VSIX
+        run: npm run package
+
+      - name: Attach the VSIX to the GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: "*.vsix"
+          fail_on_unmatched_files: true
+
+      # Optional: publish to the VS Code Marketplace. Disabled by default so a tag
+      # never force-publishes to the Marketplace. To enable, add a VSCE_PAT secret
+      # (a Marketplace personal access token for the extension's publisher) and
+      # uncomment the step below.
+      # - name: Publish to the VS Code Marketplace
+      #   run: ./node_modules/.bin/vsce publish --packagePath *.vsix
+      #   env:
+      #     VSCE_PAT: ${{ secrets.VSCE_PAT }}
