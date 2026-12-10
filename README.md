@@ -6,6 +6,10 @@ Lakebase SCM Extension is a VS Code / Cursor extension that replaces the built-i
 
 **The problem it solves:** When applications use Lakebase (Databricks' Postgres-compatible database with copy-on-write branching), developers need to keep code branches and database branches in sync. Without this extension, you manually create database branches, refresh credentials, track schema diffs, and clean up branches – across the CLI, the Databricks console, and GitHub.
 
+## How This Relates to the Consort Dashboard
+
+Consort surfaces a project through two complementary views. The **dashboard** shows *run state*: where an in-flight Consort drive is in its spec, test, build, and deploy loop, which gate it is holding at, and per-role progress. This **extension** is the *SCM surface*: the Git branches, their paired Lakebase database branches, schema diffs, pull requests, and CI and merge state for the work itself. Watch a drive on the dashboard; review and land the branch (code and schema together) in the extension. Both operate on the same project from different angles.
+
 ## Step 1 – Install the Extension
 
 ### Prerequisites
