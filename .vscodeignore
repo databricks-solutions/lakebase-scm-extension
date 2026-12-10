@@ -18,3 +18,16 @@ tsconfig.json
 webpack.config.js
 .claude/**
 .agent-logs/**
+# Dev/CI artifacts that are not needed at runtime. These are intentionally root-level
+# only; do NOT add `.github/**` or `scripts/**` here, because those patterns also match
+# node_modules/**/.github (the kit's scaffolded templates/project/common/.github
+# workflows) and packages' runtime scripts/ (same footgun as the node_modules note above).
+coverage/**
+examples/**
+.husky/**
+.vscode/**
+biome.json
+.gitleaks.toml
+RELEASING.md
+SECURITY-ANALYSIS.md
+CODEOWNERS
