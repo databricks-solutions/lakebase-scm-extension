@@ -4,7 +4,7 @@ import * as vscode from 'vscode';
 import { SchemaScmProvider } from '../../src/providers/schemaScmProvider';
 import { GitService } from '../../src/services/gitService';
 import { SchemaMigrationService } from '../../src/services/schemaMigrationService';
-import { SchemaDiffService, SchemaDiffResult } from '../../src/services/schemaDiffService';
+import { SchemaDiffService, type SchemaDiffResult } from '../../src/services/schemaDiffService';
 import { GitHubService } from '../../src/services/githubService';
 
 describe('SchemaScmProvider (Unified Repo)', () => {

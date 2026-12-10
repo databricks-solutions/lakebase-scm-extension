@@ -1,7 +1,7 @@
-import * as vscode from 'vscode';
+import type * as vscode from 'vscode';
 import { LakebaseService } from '../services/lakebaseService';
-import { SchemaDiffService } from '../services/schemaDiffService';
-import { SchemaMigrationService } from '../services/schemaMigrationService';
+import type { SchemaDiffService } from '../services/schemaDiffService';
+import type { SchemaMigrationService } from '../services/schemaMigrationService';
 
 /**
  * Content provider that returns CREATE TABLE DDL for a table on a specific branch.

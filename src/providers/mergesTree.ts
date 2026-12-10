@@ -1,5 +1,5 @@
-import * as vscode from 'vscode';
-import { SchemaScmProvider } from './schemaScmProvider';
+import type * as vscode from 'vscode';
+import type { SchemaScmProvider } from './schemaScmProvider';
 import { ScmStateTreeProvider } from './scmStateTree';
 
 /** Merges rows label off the decoration tooltip's first line when present. */

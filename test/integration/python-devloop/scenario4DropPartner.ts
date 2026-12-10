@@ -10,7 +10,7 @@ import { strict as assert } from 'assert';
 import * as fs from 'fs';
 import * as path from 'path';
 import {
-  ScenarioContext, git, createFeatureBranch, writePythonFile, deleteFile,
+  type ScenarioContext, git, createFeatureBranch, writePythonFile, deleteFile,
   writeAlembicMigration, commitAndPush, createPR, mergePR, pullBaseBranch,
   cleanupBranch, waitForWorkflowRun, getLatestRunId, getWorkflowLogs,
   verifyTableNotExists, verifyTableExists, verifyAlembicVersion,

@@ -9,7 +9,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as os from 'os';
 import * as cp from 'child_process';
-import { ScenarioContext } from './helpers';
+import type { ScenarioContext } from './helpers';
 
 const RUNNER_VERSION = '2.333.1';
 const RUNNER_ARCH = process.arch === 'arm64' ? 'arm64' : 'x64';

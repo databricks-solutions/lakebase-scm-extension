@@ -3,7 +3,7 @@
 class EventEmitter {
   constructor() { this._listeners = []; }
   get event() { return (fn) => { this._listeners.push(fn); return { dispose: () => {} }; }; }
-  fire(data) { this._listeners.forEach(fn => fn(data)); }
+  fire(data) { this._listeners.forEach(fn => { fn(data); }); }
   dispose() { this._listeners = []; }
 }
 
@@ -63,7 +63,7 @@ class Disposable {
   constructor(fn) { this._fn = fn; }
   dispose() { if (this._fn) this._fn(); }
   static from(...disposables) {
-    return new Disposable(() => disposables.forEach(d => d.dispose()));
+    return new Disposable(() => { disposables.forEach(d => { d.dispose(); }); });
   }
 }
 
@@ -145,7 +145,6 @@ module.exports = {
   EventEmitter,
   Uri,
   ThemeIcon,
-  ThemeColor,
   ThemeColor,
   RelativePattern,
   MarkdownString,

@@ -63,7 +63,7 @@ describe('R4 Live Integration – syncConnection through service layer', functio
 
   // ── Scenario 1: getEndpoint + getCredential (the syncConnection pattern) ──
 
-  describe('Scenario 1: Full endpoint + credential flow', function () {
+  describe('Scenario 1: Full endpoint + credential flow', () => {
     before(function () { if (!projectCreated || !defaultBranchId) { this.skip(); } });
 
     it('list-endpoints returns endpoint data for default branch', function () {
@@ -106,7 +106,7 @@ describe('R4 Live Integration – syncConnection through service layer', functio
 
   // ── Scenario 2: Connection data shape matches updateEnvConnection ──
 
-  describe('Scenario 2: Connection data shape', function () {
+  describe('Scenario 2: Connection data shape', () => {
     before(function () { if (!projectCreated || !defaultBranchId) { this.skip(); } });
 
     it('produces { host, branchId, username, password } shape', function () {
@@ -139,7 +139,7 @@ describe('R4 Live Integration – syncConnection through service layer', functio
 
   // ── Scenario 3: Multiple sequential syncs (background refresh pattern) ──
 
-  describe('Scenario 3: Sequential credential refreshes', function () {
+  describe('Scenario 3: Sequential credential refreshes', () => {
     before(function () { if (!projectCreated || !defaultBranchId) { this.skip(); } });
 
     it('two sequential credential calls both succeed', function () {
@@ -161,7 +161,7 @@ describe('R4 Live Integration – syncConnection through service layer', functio
 
   // ── Scenario 4: Error handling for non-existent branch ───────────
 
-  describe('Scenario 4: Error handling', function () {
+  describe('Scenario 4: Error handling', () => {
     before(function () { if (!projectCreated) { this.skip(); } });
 
     it('list-endpoints fails gracefully for non-existent branch', function () {

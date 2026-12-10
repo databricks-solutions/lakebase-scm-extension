@@ -82,7 +82,7 @@ describe('spring-initializr scaffold (small repro)', function () {
     assert.match(pom, /<artifactId>postgresql<\/artifactId>/, 'Lakebase overlay must add the postgresql driver');
   });
 
-  it('Fallback path: skips network, uses bundled template (regression guard for env gate)', async function () {
+  it('Fallback path: skips network, uses bundled template (regression guard for env gate)', async () => {
     // Setting the env makes the substrate skip start.spring.io entirely.
     // Even if network is available, this code path must not touch it.
     const prior = process.env.LAKEBASE_SCAFFOLD_FALLBACK;

@@ -1,9 +1,9 @@
 import * as vscode from 'vscode';
-import { GitService } from './gitService';
+import type { GitService } from './gitService';
 import { SchemaMigrationService } from './schemaMigrationService';
 import { getWorkspaceRoot } from '../utils/config';
 import { isMigrationMetadataTable } from '../utils/migrationMetadata';
-import { sortMigrationsToEnd, DiffTuple } from '../utils/diffBuilder';
+import { sortMigrationsToEnd, type DiffTuple } from '../utils/diffBuilder';
 
 export type { DiffTuple };
 

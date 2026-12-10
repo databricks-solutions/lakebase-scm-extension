@@ -1,4 +1,4 @@
-import { SchemaScmProvider } from './schemaScmProvider';
+import type { SchemaScmProvider } from './schemaScmProvider';
 import { ScmStateTreeProvider } from './scmStateTree';
 
 export class MigrationsTreeProvider extends ScmStateTreeProvider {

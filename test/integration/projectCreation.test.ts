@@ -14,7 +14,7 @@ import { GitService } from '../../src/services/gitService';
 import { GitHubService } from '../../src/services/githubService';
 import { LakebaseService } from '../../src/services/lakebaseService';
 import { ScaffoldService } from '../../src/services/scaffoldService';
-import { ProjectCreationService, ProjectCreationInput } from '../../src/services/projectCreationService';
+import { ProjectCreationService, type ProjectCreationInput } from '../../src/services/projectCreationService';
 import { assertIntegrationCredentials } from './lib/credentials';
 
 const cp = require('child_process');

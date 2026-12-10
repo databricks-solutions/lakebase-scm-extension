@@ -1,0 +1,33 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "formatter": { "enabled": false },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "suspicious": {
+        "noThenProperty": "off",
+        "noAssignInExpressions": "off"
+      }
+    }
+  },
+  "files": {
+    "includes": [
+      "**",
+      "!dist",
+      "!out",
+      "!node_modules",
+      "!coverage",
+      "!examples",
+      "!docs",
+      "!resources",
+      "!**/reference-assets",
+      "!**/code-assets",
+      "!**/recorded-build",
+      "!**/replay/captures",
+      "!**/.venv*",
+      "!**/site-packages",
+      "!**/*.d.ts"
+    ]
+  }
+}

@@ -2,7 +2,7 @@ import { strict as assert } from 'assert';
 import * as sinon from 'sinon';
 import * as vscode from 'vscode';
 import { GraphWebviewProvider } from '../../src/providers/graphWebview';
-import { LakebaseService, LakebaseBranch } from '../../src/services/lakebaseService';
+import { LakebaseService, type LakebaseBranch } from '../../src/services/lakebaseService';
 import { GitService } from '../../src/services/gitService';
 import { GitHubService } from '../../src/services/githubService';
 import * as config from '../../src/utils/config';

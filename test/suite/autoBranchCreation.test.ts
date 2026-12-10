@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as sinon from 'sinon';
 import * as vscode from 'vscode';
-import { LakebaseService, LakebaseBranch } from '../../src/services/lakebaseService';
+import { LakebaseService, type LakebaseBranch } from '../../src/services/lakebaseService';
 import { getConfig, updateEnvConnection } from '../../src/utils/config';
 
 /**

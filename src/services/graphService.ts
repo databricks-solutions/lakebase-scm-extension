@@ -1,5 +1,5 @@
-import { GitService } from './gitService';
-import { GitHubService } from './githubService';
+import type { GitService } from './gitService';
+import type { GitHubService } from './githubService';
 
 export interface GraphCommit {
   sha: string;

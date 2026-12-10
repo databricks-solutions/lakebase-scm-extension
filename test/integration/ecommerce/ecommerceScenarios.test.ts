@@ -16,9 +16,9 @@ import { GitService } from '../../../src/services/gitService';
 import { GitHubService } from '../../../src/services/githubService';
 import { LakebaseService } from '../../../src/services/lakebaseService';
 import { ScaffoldService } from '../../../src/services/scaffoldService';
-import { ProjectCreationService, ProjectCreationInput } from '../../../src/services/projectCreationService';
+import { ProjectCreationService, type ProjectCreationInput } from '../../../src/services/projectCreationService';
 import {
-  ScenarioContext, git, verifyTableExists, verifyTableNotExists, verifyMigrationApplied, queryProduction,
+  type ScenarioContext, git, verifyTableExists, verifyTableNotExists, verifyMigrationApplied, queryProduction,
   saveFailedCiRunLogs,
 } from './helpers';
 import {
@@ -27,7 +27,7 @@ import {
   assertBackupSnapshotLifecycle, assertSchemaContainsOnBranch,
   resolveDefaultBranchName,
 } from '../lib';
-import { ensureRunnerBinary, startRunner, cleanupStaleRunners, RunnerHandle } from './runner';
+import { ensureRunnerBinary, startRunner, cleanupStaleRunners, type RunnerHandle } from './runner';
 import { scaffoldMavenProject } from './mavenProject';
 
 // Force substrate's static fallback Java scaffold instead of Spring Initializr.
@@ -53,7 +53,7 @@ const PROJECT_NAME = `ecom-${timestamp}`;
 const ctx = {} as ScenarioContext;
 let created = false;
 let runner: RunnerHandle | undefined;
-let signalHandlersInstalled = false;
+const signalHandlersInstalled = false;
 let cleanupInFlight = false;
 
 const dbcli = (cmd: string, dbHost: string, timeoutMs = 30000): string =>

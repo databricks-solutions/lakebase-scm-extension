@@ -53,7 +53,7 @@ describe('github-hosted runner patch (small repro)', function () {
     console.log(`\n  Temp root: ${tmpRoot}\n`);
   });
 
-  it('github-hosted: rewrites runs-on to ubuntu-latest, keeps setup-java', async function () {
+  it('github-hosted: rewrites runs-on to ubuntu-latest, keeps setup-java', async () => {
     await patchWorkflowsForRunnerType(githubHostedDir, 'github-hosted');
 
     const workflowDir = path.join(githubHostedDir, '.github', 'workflows');
@@ -83,7 +83,7 @@ describe('github-hosted runner patch (small repro)', function () {
     assert.match(prYml, /actions\/setup-java@v4/, 'github-hosted pr.yml must keep actions/setup-java@v4');
   });
 
-  it('self-hosted: keeps runs-on: self-hosted, swaps setup-java for local-JDK shim', async function () {
+  it('self-hosted: keeps runs-on: self-hosted, swaps setup-java for local-JDK shim', async () => {
     await patchWorkflowsForRunnerType(selfHostedDir, 'self-hosted');
 
     const workflowDir = path.join(selfHostedDir, '.github', 'workflows');

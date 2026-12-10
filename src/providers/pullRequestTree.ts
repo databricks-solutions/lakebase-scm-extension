@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
-import { SchemaScmProvider } from './schemaScmProvider';
-import { GitService, PullRequestInfo, PullRequestCheck, PullRequestReview, PullRequestFile } from '../services/gitService';
-import { GitHubService } from '../services/githubService';
+import type { SchemaScmProvider } from './schemaScmProvider';
+import { type GitService, type PullRequestInfo, PullRequestCheck, PullRequestReview, PullRequestFile } from '../services/gitService';
+import type { GitHubService } from '../services/githubService';
 import { STATUS_ICONS, STATUS_COLORS } from '../utils/theme';
 import { CI_STATUS, CHECK_CONCLUSION, REVIEW_DECISION, REVIEW_STATE, resolveStatusStyle } from '../utils/statusPresentation';
 import { buildFileDiffCommand } from '../utils/fileRow';

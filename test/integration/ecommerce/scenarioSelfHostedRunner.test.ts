@@ -19,7 +19,7 @@ import { GitService } from '../../../src/services/gitService';
 import { GitHubService } from '../../../src/services/githubService';
 import { LakebaseService } from '../../../src/services/lakebaseService';
 import { ScaffoldService } from '../../../src/services/scaffoldService';
-import { ProjectCreationService, ProjectCreationInput } from '../../../src/services/projectCreationService';
+import { ProjectCreationService, type ProjectCreationInput } from '../../../src/services/projectCreationService';
 import { RunnerService } from '../../../src/services/runnerService';
 
 const timestamp = Date.now().toString(36);
@@ -86,19 +86,19 @@ let githubService: GitHubService;
 
   // ── Verify workflow templates were patched ──────────────────────
 
-  it('pr.yml does NOT contain actions/setup-java', function () {
+  it('pr.yml does NOT contain actions/setup-java', () => {
     const content = fs.readFileSync(path.join(projectDir, '.github', 'workflows', 'pr.yml'), 'utf-8');
     assert.ok(!content.includes('actions/setup-java'), 'pr.yml should not have actions/setup-java');
     assert.ok(content.includes('Set up JDK (local)'), 'pr.yml should have local JDK step');
   });
 
-  it('merge.yml does NOT contain actions/setup-java', function () {
+  it('merge.yml does NOT contain actions/setup-java', () => {
     const content = fs.readFileSync(path.join(projectDir, '.github', 'workflows', 'merge.yml'), 'utf-8');
     assert.ok(!content.includes('actions/setup-java'), 'merge.yml should not have actions/setup-java');
     assert.ok(content.includes('Set up JDK (local)'), 'merge.yml should have local JDK step');
   });
 
-  it('mvnw calls resolve online through the Maven proxy', function () {
+  it('mvnw calls resolve online through the Maven proxy', () => {
     const pr = fs.readFileSync(path.join(projectDir, '.github', 'workflows', 'pr.yml'), 'utf-8');
     // mvnw calls should NOT contain -o. Forcing offline blocks plugin-
     // prefix lookups (e.g. flyway:migrate) on a cold runner; the user's

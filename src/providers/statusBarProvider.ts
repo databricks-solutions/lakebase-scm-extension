@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
-import { GitService } from '../services/gitService';
-import { LakebaseService, LakebaseBranch } from '../services/lakebaseService';
-import { SchemaMigrationService } from '../services/schemaMigrationService';
+import type { GitService } from '../services/gitService';
+import type { LakebaseService, LakebaseBranch } from '../services/lakebaseService';
+import type { SchemaMigrationService } from '../services/schemaMigrationService';
 import { isMainBranch, isTierBranch } from '../utils/theme';
 import { getConfig } from '../utils/config';
 import { SYNC_STATE } from '../utils/statusPresentation';

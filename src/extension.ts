@@ -13,7 +13,7 @@ import { LakebaseService, getAuthStorageRuntime, isAuthStorageCacheError, isMiss
 import { SchemaMigrationService } from './services/schemaMigrationService';
 import { SchemaDiffService } from './services/schemaDiffService';
 import { StatusBarProvider } from './providers/statusBarProvider';
-import { BranchTreeProvider, BranchItem, isLongRunningTier } from './providers/branchTreeProvider';
+import { BranchTreeProvider, type BranchItem, isLongRunningTier } from './providers/branchTreeProvider';
 import { SchemaDiffProvider } from './providers/schemaDiffProvider';
 import { SchemaScmProvider } from './providers/schemaScmProvider';
 import { SchemaContentProvider } from './providers/schemaContentProvider';
@@ -28,10 +28,10 @@ import { parseBranchResourcePath } from './utils/branchParsing';
 import { runScmOp, gitOpErrorMessage } from './utils/scmOps';
 import { stripInvisibles } from './utils/text';
 import { isMainBranch, isTierBranch } from './utils/theme';
-import { buildDiffTuples, DiffTuple } from './utils/diffBuilder';
+import { buildDiffTuples, type DiffTuple } from './utils/diffBuilder';
 import { ProjectCreationService, PROJECT_CREATION_PROMPTS } from './services/projectCreationService';
 import { ScaffoldService, type DotnetMigrationTool } from './services/scaffoldService';
-import { DeployService, DeployTarget, DeployTargetsConfig } from './services/deployService';
+import { DeployService, type DeployTarget, type DeployTargetsConfig } from './services/deployService';
 import { RunnerTreeProvider } from './providers/runnerTreeProvider';
 import { GitHubService } from './services/githubService';
 import { RunnerService } from './services/runnerService';
@@ -1957,7 +1957,7 @@ export async function activate(context: vscode.ExtensionContext) {
       const alreadyScaffolded = (LAKEBASE_LANGS as readonly string[]).includes(detectedLanguage) || nestedDotnet;
       let setupLanguageValue: LakebaseLanguage;
       let setupMigrationTool: LakebaseDotnetMigrationTool | undefined;
-      let setupRunnerValue: Awaited<ReturnType<typeof pickLakebaseRunner>> = undefined;
+      let setupRunnerValue: Awaited<ReturnType<typeof pickLakebaseRunner>> ;
       if (alreadyScaffolded) {
         setupLanguageValue = nestedDotnet ? 'dotnet' : detectedLanguage as LakebaseLanguage;
         log(`existing project: detected language "${detectedLanguage}" from marker files – skipping the language + runner pickers and the language-tree scaffold (adopt only wires .env + Lakebase).`);
@@ -2375,7 +2375,7 @@ export async function activate(context: vscode.ExtensionContext) {
         }
         branchName = item.lakebaseBranch.branchId;
       } else {
-        let branches;
+        let branches: Awaited<ReturnType<typeof lakebaseService.listBranches>>;
         try {
           branches = await lakebaseService.listBranches();
         } catch (err: any) {
@@ -2827,7 +2827,7 @@ export async function activate(context: vscode.ExtensionContext) {
       // Force a live compare so SchemaContentProvider reads fresh data for both
       // sides. Without this, a stale cache entry can cause the two
       // URIs to fall back to the same branchTables entry → empty diff.
-      let diff;
+      let diff: Awaited<ReturnType<typeof schemaDiffService.compareBranchSchemas>> | undefined;
       try {
         diff = await schemaDiffService.compareBranchSchemas(undefined, true);
       } catch (err: any) {
@@ -3743,12 +3743,12 @@ export async function activate(context: vscode.ExtensionContext) {
                 const lines: string[] = [];
                 for (const t of liveDiff.created) {
                   lines.push(`+ TABLE ${t.name} (CREATED)`);
-                  if (t.columns) { t.columns.forEach((c: any) => lines.push(`    ${c.name} ${c.dataType}`)); }
+                  if (t.columns) { t.columns.forEach((c: any) => { lines.push(`    ${c.name} ${c.dataType}`); }); }
                 }
                 for (const t of liveDiff.modified) {
                   lines.push(`~ TABLE ${t.name} (MODIFIED)`);
-                  if (t.addedColumns) { t.addedColumns.forEach((c: any) => lines.push(`  + ${c.name} ${c.dataType}`)); }
-                  if (t.removedColumns) { t.removedColumns.forEach((c: any) => lines.push(`  - ${c.name} ${c.dataType}`)); }
+                  if (t.addedColumns) { t.addedColumns.forEach((c: any) => { lines.push(`  + ${c.name} ${c.dataType}`); }); }
+                  if (t.removedColumns) { t.removedColumns.forEach((c: any) => { lines.push(`  - ${c.name} ${c.dataType}`); }); }
                 }
                 for (const t of liveDiff.removed) { lines.push(`- TABLE ${t.name} (REMOVED)`); }
 

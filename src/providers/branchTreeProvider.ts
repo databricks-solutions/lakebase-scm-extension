@@ -1,8 +1,8 @@
 import * as vscode from 'vscode';
-import { GitService, GitBranchInfo } from '../services/gitService';
-import { LakebaseService, LakebaseBranch } from '../services/lakebaseService';
-import { SchemaMigrationService } from '../services/schemaMigrationService';
-import { SchemaDiffService } from '../services/schemaDiffService';
+import type { GitService, GitBranchInfo } from '../services/gitService';
+import type { LakebaseService, LakebaseBranch } from '../services/lakebaseService';
+import type { SchemaMigrationService } from '../services/schemaMigrationService';
+import type { SchemaDiffService } from '../services/schemaDiffService';
 import { isMainBranch, STATUS_ICONS, STATUS_COLORS } from '../utils/theme';
 import { getConfig } from '../utils/config';
 import { isMigrationMetadataTable } from '../utils/migrationMetadata';

@@ -200,7 +200,7 @@ describe('R5 Live Integration – Shared exec through services', function () {
   // Tests that lakebaseExec correctly injects DATABRICKS_HOST env
   // and tags auth errors when Lakebase CLI fails
 
-  describe('Scenario 2: LakebaseService through shared exec (auth tagging)', function () {
+  describe('Scenario 2: LakebaseService through shared exec (auth tagging)', () => {
     before(function () { if (!projectCreated) { this.skip(); } });
 
     it('listBranches succeeds via dbcli with env injection', async () => {

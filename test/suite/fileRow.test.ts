@@ -15,7 +15,7 @@ describe('fileRow.buildFileDiffCommand (single source for the open/diff dispatch
   it('modified -> diff merge-base vs working file, label = "<path> <suffix>"', () => {
     const cmd = buildFileDiffCommand({ status: 'modified', path: 'src/app.ts' }, fileUri, { labelSuffix: '(base ↔ PR)' });
     assert.equal(cmd?.command, 'vscode.diff');
-    assert.equal((cmd?.arguments?.[0] as vscode.Uri).toString().includes('lakebase-git-base://merge-base/src/app.ts'), true);
+    assert.equal((cmd!.arguments![0] as vscode.Uri).toString().includes('lakebase-git-base://merge-base/src/app.ts'), true);
     assert.equal(cmd?.arguments?.[1], fileUri);
     assert.equal(cmd?.arguments?.[2], 'src/app.ts (base ↔ PR)');
   });
@@ -26,7 +26,7 @@ describe('fileRow.buildFileDiffCommand (single source for the open/diff dispatch
       fileUri,
       { labelSuffix: '(main ↔ branch)' },
     );
-    assert.equal((cmd?.arguments?.[0] as vscode.Uri).toString().includes('merge-base/src/old.ts'), true);
+    assert.equal((cmd!.arguments![0] as vscode.Uri).toString().includes('merge-base/src/old.ts'), true);
     assert.equal(cmd?.arguments?.[2], 'src/new.ts (main ↔ branch)');
   });
 
@@ -37,7 +37,7 @@ describe('fileRow.buildFileDiffCommand (single source for the open/diff dispatch
     });
     assert.equal(cmd?.command, 'vscode.open');
     assert.equal(cmd?.title, 'View Deleted');
-    assert.equal((cmd?.arguments?.[0] as vscode.Uri).toString().includes('merge-base/src/gone.ts'), true);
+    assert.equal((cmd!.arguments![0] as vscode.Uri).toString().includes('merge-base/src/gone.ts'), true);
   });
 
   it('deleted with deleted:none -> no command (caller gates it out)', () => {

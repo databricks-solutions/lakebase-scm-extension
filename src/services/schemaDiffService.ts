@@ -13,7 +13,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import { getWorkspaceRoot, getEnvConfig, getConfig, getProjectDatabase } from "../utils/config";
-import { LakebaseService } from "./lakebaseService";
+import type { LakebaseService } from "./lakebaseService";
 import { projectProtectedTierNames } from "../utils/tiers";
 import { normalizeBranchName } from "../utils/branchParsing";
 
@@ -200,7 +200,7 @@ export class SchemaDiffService {
     if (branchMatch) { result.branchName = branchMatch[1]; }
 
     const migrationRegex = /\| V(\d+) \| (.+?) \|/g;
-    let m;
+    let m: RegExpExecArray | null;
     while ((m = migrationRegex.exec(raw)) !== null) {
       result.migrations.push({ version: m[1], description: m[2] });
     }

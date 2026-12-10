@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
-import { SchemaDiffService, SchemaDiffResult, SchemaObject } from '../services/schemaDiffService';
-import { GitService, GitFileChange } from '../services/gitService';
-import { SchemaMigrationService } from '../services/schemaMigrationService';
+import { type SchemaDiffService, type SchemaDiffResult, SchemaObject } from '../services/schemaDiffService';
+import type { GitService, GitFileChange } from '../services/gitService';
+import type { SchemaMigrationService } from '../services/schemaMigrationService';
 import { getConfig } from '../utils/config';
 
 export class SchemaDiffProvider {
@@ -427,8 +427,8 @@ export class SchemaDiffProvider {
     type Row = { left: string; right: string };
     const rows: Row[] = [];
     const targetName = diff.comparisonBranchName || 'parent';
-    let leftTitle = esc(targetName.charAt(0).toUpperCase() + targetName.slice(1));
-    let rightTitle = `Branch: ${esc(branchName)}`;
+    const leftTitle = esc(targetName.charAt(0).toUpperCase() + targetName.slice(1));
+    const rightTitle = `Branch: ${esc(branchName)}`;
     let leftTableClass = '';
     let rightTableClass = '';
     let leftCount = 0;

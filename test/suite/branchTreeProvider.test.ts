@@ -2,7 +2,7 @@ import { strict as assert } from 'assert';
 import * as sinon from 'sinon';
 import { BranchTreeProvider, BranchItem } from '../../src/providers/branchTreeProvider';
 import { GitService } from '../../src/services/gitService';
-import { LakebaseService, LakebaseBranch } from '../../src/services/lakebaseService';
+import { LakebaseService, type LakebaseBranch } from '../../src/services/lakebaseService';
 import { SchemaMigrationService } from '../../src/services/schemaMigrationService';
 import * as vscode from 'vscode';
 

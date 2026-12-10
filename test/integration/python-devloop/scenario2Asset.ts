@@ -7,7 +7,7 @@
 
 import { strict as assert } from 'assert';
 import {
-  ScenarioContext, git, createFeatureBranch, writePythonFile,
+  type ScenarioContext, git, createFeatureBranch, writePythonFile,
   writeAlembicMigration, commitAndPush, createPR, mergePR, pullBaseBranch,
   cleanupBranch, waitForWorkflowRun, getLatestRunId, getWorkflowLogs,
   verifyTableExists, verifyAlembicVersion, verifyColumnExists,

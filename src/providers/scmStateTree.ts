@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { SchemaScmProvider } from './schemaScmProvider';
+import type { SchemaScmProvider } from './schemaScmProvider';
 
 /** Pulls one SCM resource group (merges / migrations / lakebase) off the provider. */
 type StateAccessor = (scm: SchemaScmProvider) => vscode.SourceControlResourceState[];

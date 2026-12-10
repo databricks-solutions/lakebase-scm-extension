@@ -28,10 +28,10 @@ import * as cp from 'child_process';
 import * as lib from '../lib';
 export { forceDeleteLakebaseProject, forceDeleteGithubRepo, saveFailedCiRunLogs } from '../lib';
 export type { WorkflowRunResult, WaitForWorkflowOptions } from '../lib';
-import { GitService } from '../../../src/services/gitService';
-import { LakebaseService } from '../../../src/services/lakebaseService';
-import { ScaffoldService } from '../../../src/services/scaffoldService';
-import { ProjectCreationService, ProjectCreationInput } from '../../../src/services/projectCreationService';
+import type { GitService } from '../../../src/services/gitService';
+import type { LakebaseService } from '../../../src/services/lakebaseService';
+import type { ScaffoldService } from '../../../src/services/scaffoldService';
+import type { ProjectCreationService, ProjectCreationInput } from '../../../src/services/projectCreationService';
 import { SchemaMigrationService } from '../../../src/services/schemaMigrationService';
 import {
   applySchemaMigrations as substrateApplyMigrations,

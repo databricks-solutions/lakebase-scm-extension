@@ -9,7 +9,7 @@ import { strict as assert } from 'assert';
 import * as fs from 'fs';
 import * as path from 'path';
 import {
-  ScenarioContext, git, createFeatureBranch, deleteJavaFile, writeMigration,
+  type ScenarioContext, git, createFeatureBranch, deleteJavaFile, writeMigration,
   commitAndPush, createPR, mergePR, pullBaseBranch, cleanupBranch,
   waitForWorkflowRun, getLatestRunId, getWorkflowLogs, getPRComments,
   verifyTableExists, verifyTableNotExists, verifyMigrationApplied,

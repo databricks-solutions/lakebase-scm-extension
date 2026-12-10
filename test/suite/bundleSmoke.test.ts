@@ -17,7 +17,7 @@ import * as path from "path";
 
 const BUNDLE_PATH = path.resolve(__dirname, "../../dist/extension.js");
 
-describe("bundle smoke", function () {
+describe("bundle smoke", () => {
   before(function () {
     if (!fs.existsSync(BUNDLE_PATH)) {
       this.skip();

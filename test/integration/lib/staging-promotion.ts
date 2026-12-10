@@ -21,7 +21,7 @@ import {
   createLongRunningBranch,
   getDefaultBranch,
 } from '@databricks-solutions/lakebase-scm-utils';
-import { LakebaseService } from '../../../src/services/lakebaseService';
+import type { LakebaseService } from '../../../src/services/lakebaseService';
 
 // Re-export substrate primitives so the test files can keep importing
 // them from '../lib' (single source of integration-test primitives).

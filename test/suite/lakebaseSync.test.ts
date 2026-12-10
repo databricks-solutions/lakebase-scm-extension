@@ -2,7 +2,7 @@ import { strict as assert } from 'assert';
 import * as sinon from 'sinon';
 import * as vscode from 'vscode';
 import { GitService } from '../../src/services/gitService';
-import { LakebaseService, LakebaseBranch } from '../../src/services/lakebaseService';
+import { LakebaseService, type LakebaseBranch } from '../../src/services/lakebaseService';
 import { SchemaDiffService } from '../../src/services/schemaDiffService';
 
 const cpModule = require('child_process');

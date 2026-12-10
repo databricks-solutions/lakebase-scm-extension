@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { SchemaScmProvider } from './schemaScmProvider';
+import type { SchemaScmProvider } from './schemaScmProvider';
 
 class ChangeTreeItem extends vscode.TreeItem {
   constructor(

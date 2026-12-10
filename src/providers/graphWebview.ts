@@ -1,11 +1,11 @@
 import * as vscode from 'vscode';
 import { getWorkspaceRoot } from '../utils/config';
-import { LakebaseService, LakebaseBranch } from '../services/lakebaseService';
-import { GitService } from '../services/gitService';
-import { GitHubService } from '../services/githubService';
+import { type LakebaseService, LakebaseBranch } from '../services/lakebaseService';
+import type { GitService } from '../services/gitService';
+import type { GitHubService } from '../services/githubService';
 import { GraphService } from '../services/graphService';
 import { SchemaMigrationService } from '../services/schemaMigrationService';
-import { buildDiffTuples, sortMigrationsToEnd, DiffTuple } from '../utils/diffBuilder';
+import { buildDiffTuples, sortMigrationsToEnd, type DiffTuple } from '../utils/diffBuilder';
 import { isMigrationMetadataTable } from '../utils/migrationMetadata';
 
 interface Commit {

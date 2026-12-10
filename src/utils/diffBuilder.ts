@@ -1,4 +1,4 @@
-import * as vscode from 'vscode';
+import type * as vscode from 'vscode';
 
 export type DiffTuple = [vscode.Uri, vscode.Uri | undefined, vscode.Uri | undefined];
 

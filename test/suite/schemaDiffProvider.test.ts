@@ -2,7 +2,7 @@ import { strict as assert } from 'assert';
 import * as sinon from 'sinon';
 import * as vscode from 'vscode';
 import { SchemaDiffProvider, isHiddenPath } from '../../src/providers/schemaDiffProvider';
-import { SchemaDiffService, SchemaDiffResult } from '../../src/services/schemaDiffService';
+import { SchemaDiffService, type SchemaDiffResult } from '../../src/services/schemaDiffService';
 import { GitService } from '../../src/services/gitService';
 
 describe('SchemaDiffProvider', () => {

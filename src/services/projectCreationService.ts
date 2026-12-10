@@ -1,9 +1,9 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { GitService } from './gitService';
-import { GitHubService } from './githubService';
-import { LakebaseService } from './lakebaseService';
-import { ScaffoldService, type DotnetMigrationTool, type ProjectLanguage } from './scaffoldService';
+import type { GitService } from './gitService';
+import type { GitHubService } from './githubService';
+import type { LakebaseService } from './lakebaseService';
+import type { ScaffoldService, DotnetMigrationTool, ProjectLanguage } from './scaffoldService';
 import { RunnerService } from './runnerService';
 // The orchestrator now delegates to the substrate's createProject. Substrate
 // is the single source of truth and the other services (already routed) are

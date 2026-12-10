@@ -21,9 +21,9 @@ import { GitService } from '../../../src/services/gitService';
 import { GitHubService } from '../../../src/services/githubService';
 import { LakebaseService } from '../../../src/services/lakebaseService';
 import { ScaffoldService } from '../../../src/services/scaffoldService';
-import { ProjectCreationService, ProjectCreationInput } from '../../../src/services/projectCreationService';
+import { ProjectCreationService, type ProjectCreationInput } from '../../../src/services/projectCreationService';
 import {
-  ScenarioContext, git, verifyTableNotExists, verifyAlembicVersion, queryProduction,
+  type ScenarioContext, git, verifyTableNotExists, verifyAlembicVersion, queryProduction,
   saveFailedCiRunLogs,
 } from './helpers';
 import {
@@ -32,7 +32,7 @@ import {
   assertBackupSnapshotLifecycle, assertSchemaContainsOnBranch,
   resolveDefaultBranchName,
 } from '../lib';
-import { ensureRunnerBinary, startRunner, cleanupStaleRunners, RunnerHandle } from '../ecommerce/runner';
+import { ensureRunnerBinary, startRunner, cleanupStaleRunners, type RunnerHandle } from '../ecommerce/runner';
 import { scaffoldPythonProject } from './pythonProject';
 
 import { runScenario as scenario1 } from './scenario1Partner';
@@ -49,7 +49,7 @@ let created = false;
 let runner: RunnerHandle | undefined;
 // Tracks whether signal handlers are installed, to avoid double-install if
 // before() runs twice (mocha retries / nested suites).
-let signalHandlersInstalled = false;
+const signalHandlersInstalled = false;
 // Re-entrancy guard – a signal mid-cleanup must not trigger another cleanup.
 let cleanupInFlight = false;
 

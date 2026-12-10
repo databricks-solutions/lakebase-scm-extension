@@ -5,7 +5,7 @@ import { SchemaScmProvider } from '../../src/providers/schemaScmProvider';
 import { GitService } from '../../src/services/gitService';
 import { SchemaMigrationService } from '../../src/services/schemaMigrationService';
 import { SchemaDiffService, SchemaDiffResult } from '../../src/services/schemaDiffService';
-import { LakebaseService, LakebaseBranch } from '../../src/services/lakebaseService';
+import { LakebaseService, type LakebaseBranch } from '../../src/services/lakebaseService';
 import { GitHubService } from '../../src/services/githubService';
 
 const cpModule = require('child_process');

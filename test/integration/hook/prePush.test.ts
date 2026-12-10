@@ -47,7 +47,7 @@ describe('pre-push hook (small repro)', function () {
   let lakebaseService: LakebaseService;
   let dbHost: string;
 
-  before(async function () {
+  before(async () => {
     const creds = assertIntegrationCredentials();
     dbHost = creds.databricksHost;
     ghUser = creds.githubUser;
@@ -132,7 +132,7 @@ describe('pre-push hook (small repro)', function () {
     console.log(`  [setup] Local repo + GitHub repo ready.\n`);
   });
 
-  it('pre-push refreshes the token + sets all three GitHub secrets', async function () {
+  it('pre-push refreshes the token + sets all three GitHub secrets', async () => {
     // Pre-condition: the repo has no secrets yet.
     const before = cp
       .execSync(`gh secret list --repo "${fullRepoName}" --json name`, { timeout: 30_000 })
@@ -168,7 +168,7 @@ describe('pre-push hook (small repro)', function () {
     }
   });
 
-  after(async function () {
+  after(async () => {
     if (process.env.LBPUSH_NO_TEARDOWN === '1') {
       console.log(`  [teardown] skipped (LBPUSH_NO_TEARDOWN=1).`);
       console.log(`  Project preserved: ${projectName}`);

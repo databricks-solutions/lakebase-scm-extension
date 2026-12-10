@@ -43,7 +43,7 @@ describe('post-checkout hook (small repro)', function () {
   let lakebaseService: LakebaseService;
   let dbHost: string;
 
-  before(async function () {
+  before(async () => {
     const creds = assertIntegrationCredentials();
     dbHost = creds.databricksHost;
     process.env.DATABRICKS_HOST = dbHost;
@@ -143,7 +143,7 @@ describe('post-checkout hook (small repro)', function () {
     console.log(`  [setup] Local repo ready on main.\n`);
   });
 
-  it('createLongRunningBranch cuts staging + hook writes LAKEBASE_BRANCH_ID=staging to .env', async function () {
+  it('createLongRunningBranch cuts staging + hook writes LAKEBASE_BRANCH_ID=staging to .env', async () => {
     console.log(`  [test] Calling createLongRunningBranch...`);
     await createLongRunningBranch({
       name: 'staging',
@@ -171,7 +171,7 @@ describe('post-checkout hook (small repro)', function () {
     );
   });
 
-  it('git checkout -b feature/test-fork forks Lakebase branch from staging', async function () {
+  it('git checkout -b feature/test-fork forks Lakebase branch from staging', async () => {
     cp.execSync('git checkout -b feature/test-fork', {
       cwd: projectDir,
       stdio: 'pipe',
@@ -233,7 +233,7 @@ describe('post-checkout hook (small repro)', function () {
   // change ever stops firing post-checkout on no-op branch checkouts,
   // we fail here in 30s instead of cascading through a 40-min full
   // ecom run.
-  it('no-op `git checkout <samebranch>` still fires the hook and refreshes .env', function () {
+  it('no-op `git checkout <samebranch>` still fires the hook and refreshes .env', () => {
     // Get back to staging via a real branch change so .env starts in a
     // known-clean state (LAKEBASE_BRANCH_ID=staging).
     cp.execSync('git checkout staging', { cwd: projectDir, stdio: 'pipe', timeout: 60_000 });
@@ -261,7 +261,7 @@ describe('post-checkout hook (small repro)', function () {
     );
   });
 
-  after(async function () {
+  after(async () => {
     // Teardown - this is a transient repro, not a debuggable run.
     if (process.env.LBHOOK_NO_TEARDOWN === '1') {
       console.log(`  [teardown] skipped (LBHOOK_NO_TEARDOWN=1).`);

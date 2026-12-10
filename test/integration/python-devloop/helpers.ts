@@ -17,10 +17,10 @@ import * as lib from '../lib';
 // import them from ./helpers don't have to change.
 export { forceDeleteLakebaseProject, forceDeleteGithubRepo, saveFailedCiRunLogs } from '../lib';
 export type { WorkflowRunResult, WaitForWorkflowOptions } from '../lib';
-import { GitService } from '../../../src/services/gitService';
-import { LakebaseService } from '../../../src/services/lakebaseService';
-import { ScaffoldService } from '../../../src/services/scaffoldService';
-import { ProjectCreationService, ProjectCreationInput } from '../../../src/services/projectCreationService';
+import type { GitService } from '../../../src/services/gitService';
+import type { LakebaseService } from '../../../src/services/lakebaseService';
+import type { ScaffoldService } from '../../../src/services/scaffoldService';
+import type { ProjectCreationService, ProjectCreationInput } from '../../../src/services/projectCreationService';
 import { applySchemaMigrations as substrateApplyMigrations } from '@databricks-solutions/lakebase-scm-utils';
 
 // ── Context shared across all scenarios ──────────────────────────────

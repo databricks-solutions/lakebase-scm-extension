@@ -46,7 +46,7 @@ describe('post-merge hook (small repro)', function () {
   const featureLakebase = 'feature-post-merge-test';
   const prNumber = '42';
 
-  before(async function () {
+  before(async () => {
     const creds = assertIntegrationCredentials();
     dbHost = creds.databricksHost;
     process.env.DATABRICKS_HOST = dbHost;
@@ -150,7 +150,7 @@ describe('post-merge hook (small repro)', function () {
     console.log(`  [setup] Local repo + Lakebase branches staged.\n`);
   });
 
-  it('post-merge.sh deletes the ci-pr Lakebase branch + leaves unrelated branches alone', async function () {
+  it('post-merge.sh deletes the ci-pr Lakebase branch + leaves unrelated branches alone', async () => {
     // Scope note: feature-branch cleanup is intentionally NOT asserted here.
     // The substrate currently extracts FEATURE_BRANCH from the squash-commit
     // body via grep, which fails in default gh squash-merge output (the body
@@ -168,7 +168,7 @@ describe('post-merge hook (small repro)', function () {
     //     guard for FEIP-7116 - whatever fallback the substrate picks for
     //     missing-gh, it must not pick up false positives from arbitrary
     //     body content (e.g. the schema-diff template).
-    let before = await listBranches({ instance: projectName, host: dbHost });
+    const before = await listBranches({ instance: projectName, host: dbHost });
     const haveFeature = before.some((b) => b.name?.endsWith(`/branches/${featureLakebase}`));
     const haveCi = before.some((b) => b.name?.endsWith(`/branches/ci-pr-${prNumber}`));
     assert.ok(haveFeature, `precondition: ${featureLakebase} should exist before hook fires`);
@@ -204,7 +204,7 @@ describe('post-merge hook (small repro)', function () {
     );
   });
 
-  it('post-merge.sh prunes the local branch with `: gone]` upstream', function () {
+  it('post-merge.sh prunes the local branch with `: gone]` upstream', () => {
     // After the bare remote dropped feature/post-merge-test, `git fetch
     // --prune` (run by the hook via `git remote prune origin`) should
     // mark the local tracking ref gone, and the subsequent loop should
@@ -221,7 +221,7 @@ describe('post-merge hook (small repro)', function () {
     );
   });
 
-  after(async function () {
+  after(async () => {
     if (process.env.LBPMERGE_NO_TEARDOWN === '1') {
       console.log(`  [teardown] skipped (LBPMERGE_NO_TEARDOWN=1).`);
       console.log(`  Project preserved: ${projectName}`);

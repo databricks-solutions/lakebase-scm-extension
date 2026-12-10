@@ -14,9 +14,9 @@ import * as path from "path";
 import * as sinon from "sinon";
 import * as vscode from "vscode";
 
-import { BranchItem, BranchTreeProvider } from "../../src/providers/branchTreeProvider";
+import { type BranchItem, BranchTreeProvider } from "../../src/providers/branchTreeProvider";
 import { GitService } from "../../src/services/gitService";
-import { LakebaseBranch, LakebaseService } from "../../src/services/lakebaseService";
+import { type LakebaseBranch, LakebaseService } from "../../src/services/lakebaseService";
 import { SchemaDiffService } from "../../src/services/schemaDiffService";
 import { SchemaMigrationService } from "../../src/services/schemaMigrationService";
 

@@ -13,7 +13,7 @@ import {
   type SchemaMigrationStatusResult,
   type RollbackSchemaMigrationResult,
 } from '@databricks-solutions/lakebase-scm-utils';
-import { LakebaseService } from './lakebaseService';
+import type { LakebaseService } from './lakebaseService';
 
 export interface SchemaMigrationFile {
   version: string;
@@ -203,7 +203,7 @@ export class SchemaMigrationService {
     const changes: MigrationSchemaChange[] = [];
 
     const createRegex = /CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:public\.)?(\w+)\s*\(([\s\S]*?)\);/gi;
-    let match;
+    let match: RegExpExecArray | null;
     while ((match = createRegex.exec(sql)) !== null) {
       const tableName = match[1];
       if (isMigrationMetadataTable(tableName)) { continue; }
@@ -253,7 +253,7 @@ export class SchemaMigrationService {
   /** Parse Alembic Python migration files for op.create_table, op.drop_table, op.add_column */
   static parseAlembic(py: string): MigrationSchemaChange[] {
     const changes: MigrationSchemaChange[] = [];
-    let match;
+    let match: RegExpExecArray | null;
 
     // op.create_table('name', ...)
     const createRegex = /op\.create_table\(\s*['"](\w+)['"]/g;
@@ -266,7 +266,7 @@ export class SchemaMigrationService {
       if (blockEnd > blockStart) {
         const block = py.substring(blockStart, blockEnd);
         const colRegex = /sa\.Column\(\s*['"](\w+)['"]\s*,\s*sa\.(\w+)/g;
-        let colMatch;
+        let colMatch: RegExpExecArray | null;
         while ((colMatch = colRegex.exec(block)) !== null) {
           columns.push({ name: colMatch[1], dataType: colMatch[2] });
         }

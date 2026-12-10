@@ -387,7 +387,7 @@ describe('Refactoring Phase Integration Tests', function () {
 
   // ── Phase R4: Lakebase Connection Sync ───────────────────────────
 
-  describe('R4: Lakebase Connection Sync', function () {
+  describe('R4: Lakebase Connection Sync', () => {
     before(function () {
       if (!lakebaseProjectCreated) { this.skip(); }
     });

@@ -7,7 +7,7 @@
 
 import { strict as assert } from 'assert';
 import {
-  ScenarioContext, git, createFeatureBranch, writeJavaFile, writeMigration,
+  type ScenarioContext, git, createFeatureBranch, writeJavaFile, writeMigration,
   commitAndPush, createPR, mergePR, pullBaseBranch, cleanupBranch,
   waitForWorkflowRun, getLatestRunId, getWorkflowLogs, getPRComments,
   verifyTableExists, verifyMigrationApplied, verifyFileOnGitHub,

@@ -3,7 +3,7 @@ import * as sinon from 'sinon';
 import * as vscode from 'vscode';
 import { StatusBarProvider } from '../../src/providers/statusBarProvider';
 import { GitService } from '../../src/services/gitService';
-import { LakebaseService, LakebaseBranch } from '../../src/services/lakebaseService';
+import { LakebaseService, type LakebaseBranch } from '../../src/services/lakebaseService';
 import { SchemaMigrationService } from '../../src/services/schemaMigrationService';
 
 describe('StatusBarProvider', () => {

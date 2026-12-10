@@ -1,5 +1,5 @@
 import { strict as assert } from 'assert';
-import { buildDiffTuples, sortMigrationsToEnd, DiffTuple } from '../../src/utils/diffBuilder';
+import { buildDiffTuples, sortMigrationsToEnd, type DiffTuple } from '../../src/utils/diffBuilder';
 
 // Tuples are [labelUri, origUri?, modUri?]; sortMigrationsToEnd reads
 // `t[0].fsPath || t[0].path`. We pass minimal fakes so the test has no

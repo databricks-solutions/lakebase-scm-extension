@@ -1,9 +1,9 @@
 import * as vscode from 'vscode';
-import { GitService, GitFileChange, PullRequestInfo } from '../services/gitService';
-import { GitHubService } from '../services/githubService';
-import { SchemaMigrationService } from '../services/schemaMigrationService';
-import { SchemaDiffService, SchemaDiffResult } from '../services/schemaDiffService';
-import { LakebaseService } from '../services/lakebaseService';
+import type { GitService, GitFileChange, PullRequestInfo } from '../services/gitService';
+import type { GitHubService } from '../services/githubService';
+import type { SchemaMigrationService } from '../services/schemaMigrationService';
+import type { SchemaDiffService, SchemaDiffResult } from '../services/schemaDiffService';
+import type { LakebaseService } from '../services/lakebaseService';
 import { isMainBranch, STATUS_ICONS, STATUS_COLORS } from '../utils/theme';
 import { CI_STATUS, resolveStatusStyle } from '../utils/statusPresentation';
 import { buildFileDiffCommand } from '../utils/fileRow';

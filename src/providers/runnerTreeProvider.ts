@@ -3,8 +3,8 @@ import * as os from 'os';
 import * as path from 'path';
 import * as vscode from 'vscode';
 import { RunnerService } from '../services/runnerService';
-import { GitService } from '../services/gitService';
-import { GitHubService } from '../services/githubService';
+import type { GitService } from '../services/gitService';
+import type { GitHubService } from '../services/githubService';
 import { getConfig } from '../utils/config';
 import { workflowRunStyle } from '../utils/statusPresentation';
 

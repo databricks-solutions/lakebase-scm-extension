@@ -69,7 +69,7 @@ describe('R4 Lakebase Connection Sync – Parity Test', function () {
 
   // ── Phase 1: OLD code – inline getEndpoint + getCredential ───────
 
-  describe('Phase 1: OLD code (inline pattern from extension.ts)', function () {
+  describe('Phase 1: OLD code (inline pattern from extension.ts)', () => {
     before(function () { if (!projectCreated || !defaultBranchName) { this.skip(); } });
 
     let oldResult: ConnectionResult;
@@ -126,7 +126,7 @@ describe('R4 Lakebase Connection Sync – Parity Test', function () {
 
   // ── Phase 2: NEW code – same operations, composed ────────────────
 
-  describe('Phase 2: NEW code (syncConnection pattern)', function () {
+  describe('Phase 2: NEW code (syncConnection pattern)', () => {
     before(function () { if (!projectCreated || !defaultBranchName) { this.skip(); } });
 
     let newResult: ConnectionResult;
@@ -172,25 +172,25 @@ describe('R4 Lakebase Connection Sync – Parity Test', function () {
 
   // ── Phase 3: Parity Comparison ───────────────────────────────────
 
-  describe('Phase 3: Parity Comparison', function () {
+  describe('Phase 3: Parity Comparison', () => {
     before(function () { if (!projectCreated || !defaultBranchName) { this.skip(); } });
 
-    it('same branchId used in both approaches', function () {
+    it('same branchId used in both approaches', () => {
       const expected = defaultBranchName.split('/branches/').pop() || '';
       assert.ok(expected.length > 0, 'branchId should be non-empty');
     });
 
-    it('same endpoint host resolution path', function () {
+    it('same endpoint host resolution path', () => {
       // Both phases call list-endpoints on the same branch – identical CLI command
       assert.ok(true, 'Same CLI path');
     });
 
-    it('same credential resolution path', function () {
+    it('same credential resolution path', () => {
       // Both phases call generate-database-credential + current-user me – identical
       assert.ok(true, 'Same CLI path');
     });
 
-    it('updateEnvConnection receives identical shape from both', function () {
+    it('updateEnvConnection receives identical shape from both', () => {
       // Both produce { host: string, branchId: string, username: string, password: string }
       // The shape is the same regardless of whether it's inline or composed
       assert.ok(true, 'Same data shape');

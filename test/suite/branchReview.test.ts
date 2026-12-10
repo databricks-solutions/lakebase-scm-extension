@@ -5,7 +5,7 @@ import * as sinon from 'sinon';
 import * as vscode from 'vscode';
 import { SchemaMigrationService } from '../../src/services/schemaMigrationService';
 import { GitService } from '../../src/services/gitService';
-import { SchemaDiffService, SchemaDiffResult } from '../../src/services/schemaDiffService';
+import { SchemaDiffService, type SchemaDiffResult } from '../../src/services/schemaDiffService';
 import { SchemaScmProvider } from '../../src/providers/schemaScmProvider';
 import { GitHubService } from '../../src/services/githubService';
 import { SchemaDiffProvider } from '../../src/providers/schemaDiffProvider';

@@ -32,7 +32,7 @@ describe('cut-backup primitive (small repro)', function () {
   let dbHost: string;
   let defaultBranchName: string;
 
-  before(async function () {
+  before(async () => {
     const creds = assertIntegrationCredentials();
     dbHost = creds.databricksHost;
     process.env.DATABRICKS_HOST = dbHost;
@@ -71,7 +71,7 @@ describe('cut-backup primitive (small repro)', function () {
     console.log(`  [setup] Default branch: ${defaultBranchName}`);
   });
 
-  it('cutBackup creates a Lakebase branch forked from the source', async function () {
+  it('cutBackup creates a Lakebase branch forked from the source', async () => {
     const backupName = `pre-migrate-test-${Date.now().toString(36)}`;
     console.log(`  [test] Calling cutBackup(source=${defaultBranchName}, backup=${backupName})...`);
     const result = await cutBackup({
@@ -111,7 +111,7 @@ describe('cut-backup primitive (small repro)', function () {
     );
   });
 
-  it('cutBackup is idempotent on the same backupName', async function () {
+  it('cutBackup is idempotent on the same backupName', async () => {
     const backupName = `idempotent-test-${Date.now().toString(36)}`;
     console.log(`  [test] First cutBackup call...`);
     const first = await cutBackup({
@@ -152,7 +152,7 @@ describe('cut-backup primitive (small repro)', function () {
     assert.equal(matches.length, 1, `Exactly one '${backupName}' branch should exist after two cutBackup calls`);
   });
 
-  after(async function () {
+  after(async () => {
     if (process.env.LBBACKUP_NO_TEARDOWN === '1') {
       console.log(`  [teardown] skipped (LBBACKUP_NO_TEARDOWN=1). Project preserved: ${projectName}`);
       return;
