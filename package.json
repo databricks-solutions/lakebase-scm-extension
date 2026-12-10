@@ -1649,7 +1649,7 @@
     "ts-node": "^10.9.0",
     "typescript": "^5.3.0",
     "webpack": "^5.90.0",
-    "webpack-cli": "^5.1.0"
+    "webpack-cli": "^7.3.1"
   },
   "dependencies": {
     "@databricks-solutions/lakebase-scm-utils": "0.3.8",
