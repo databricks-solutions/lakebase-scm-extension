@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.6 (2026-12-22)
+
+Branch-switch `.env` fix: no database token is written to disk.
+
+- **Switching branches writes only the connection metadata to `.env`, never a token.** The extension's `.env` update now mirrors `post-checkout.sh`: it writes `LAKEBASE_HOST`, `LAKEBASE_BRANCH_ID`, `LAKEBASE_ENDPOINT`, `DB_USERNAME`, and the database name, and strips any `DATABASE_URL` / `DB_PASSWORD`. A baked-in `DATABASE_URL` carried a Lakebase token that expires within the hour, and because the scaffolded app loads `.env` with override, it shadowed the app's runtime credential minting and the ephemeral verify database, so tests and the served app hit the wrong branch or failed auth after the token expired. The Java `application-local.properties` likewise carries no password (the app mints one at runtime).
+- **The "already synced" check keys on the branch metadata.** The skip-a-redundant-rewrite check now matches `LAKEBASE_BRANCH_ID` + `LAKEBASE_HOST` instead of requiring a `postgresql://` `DATABASE_URL`, which the hook never writes; it was always false, so every switch re-wrote `.env`.
+- **Packaging:** the `.vsix` excludes `coverage/` and dev artifacts.
+- **Repository:** replay capture runs (`examples/replay/captures/`) are git-ignored, so a release never commits one.
+
 ## 0.7.5 (2026-12-10)
 
 Repository and CI readiness; no change to the extension's runtime behavior.

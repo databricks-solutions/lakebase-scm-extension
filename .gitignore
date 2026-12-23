@@ -9,3 +9,6 @@ target/
 
 .DS_Store
 coverage/
+
+# Replay capture runs are local recordings, never committed.
+examples/replay/captures/

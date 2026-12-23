@@ -866,17 +866,20 @@ export class LakebaseService {
   }
 
   /**
-   * True when .env already carries a synced connection for `branchId`,
-   * i.e. the post-checkout hook (fired by the git checkout) already minted
-   * credentials and rewrote .env. Lets the extension skip a redundant
-   * credential mint + .env rewrite on switch (and avoids the extra
-   * concurrent host-scoped CLI calls that widen the auth-env race window).
+   * True when .env already carries the connection METADATA for `branchId`,
+   * i.e. the post-checkout hook (fired by the git checkout) already rewrote
+   * .env for this branch. Lets the extension skip a redundant credential
+   * mint + .env rewrite on switch (and avoids the extra concurrent
+   * host-scoped CLI calls that widen the auth-env race window). Keys on the
+   * metadata the hook writes (branch id + endpoint host), NOT a
+   * `DATABASE_URL`: the hook persists no token, so requiring one made this
+   * always false and the extension re-wrote .env on every switch.
    */
   envReflectsBranch(branchId: string): boolean {
     const env = getEnvConfig();
     const sanitized = substrateSanitizeBranchName(branchId);
     return (env.LAKEBASE_BRANCH_ID || "").trim() === sanitized
-      && /^postgresql:\/\//.test((env.DATABASE_URL || "").trim());
+      && (env.LAKEBASE_HOST || "").trim().length > 0;
   }
 
   /**

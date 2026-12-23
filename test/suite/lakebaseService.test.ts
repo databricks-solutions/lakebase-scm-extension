@@ -251,23 +251,25 @@ describe('LakebaseService', () => {
 
     const writeEnv = (s: string) => fs.writeFileSync(pathMod.join(dir, '.env'), s);
 
-    it('true when LAKEBASE_BRANCH_ID matches and DATABASE_URL is populated', () => {
-      writeEnv('LAKEBASE_BRANCH_ID=feature-x\nDATABASE_URL=postgresql://u:p@h:5432/db?sslmode=require\n');
+    // The post-checkout hook writes connection METADATA only (no token), so "synced" means the
+    // branch id matches AND the endpoint host is present; a DATABASE_URL is never required.
+    it('true when LAKEBASE_BRANCH_ID matches and LAKEBASE_HOST is populated (the hook\'s metadata-only .env)', () => {
+      writeEnv('LAKEBASE_PROJECT_ID=p\nLAKEBASE_HOST=ep-x.cloud.databricks.com\nLAKEBASE_BRANCH_ID=feature-x\nLAKEBASE_ENDPOINT=primary\nDB_USERNAME=u\n');
       assert.equal(service.envReflectsBranch('feature-x'), true);
     });
 
     it('sanitizes the branch before comparing (git slash -> hyphen)', () => {
-      writeEnv('LAKEBASE_BRANCH_ID=feature-x\nDATABASE_URL=postgresql://u:p@h/db\n');
+      writeEnv('LAKEBASE_BRANCH_ID=feature-x\nLAKEBASE_HOST=h\n');
       assert.equal(service.envReflectsBranch('feature/x'), true);
     });
 
     it('false when the branch does not match', () => {
-      writeEnv('LAKEBASE_BRANCH_ID=other\nDATABASE_URL=postgresql://u:p@h/db\n');
+      writeEnv('LAKEBASE_BRANCH_ID=other\nLAKEBASE_HOST=h\n');
       assert.equal(service.envReflectsBranch('feature-x'), false);
     });
 
-    it('false when DATABASE_URL is empty/pending', () => {
-      writeEnv('LAKEBASE_BRANCH_ID=feature-x\nDATABASE_URL=\n');
+    it('false when LAKEBASE_HOST is empty/pending', () => {
+      writeEnv('LAKEBASE_BRANCH_ID=feature-x\nLAKEBASE_HOST=\n');
       assert.equal(service.envReflectsBranch('feature-x'), false);
     });
 

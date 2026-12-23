@@ -193,9 +193,12 @@ describe('Config Utilities', () => {
         const envContent = fs.readFileSync(path.join(tmp, '.env'), 'utf-8');
         assert.ok(envContent.includes('LAKEBASE_HOST=ep-test.cloud.databricks.com'));
         assert.ok(envContent.includes('LAKEBASE_BRANCH_ID=feature-x'));
-        assert.ok(envContent.includes('DATABASE_URL=postgresql://'));
+        assert.ok(envContent.includes('LAKEBASE_ENDPOINT=primary'));
         assert.ok(envContent.includes('DB_USERNAME=user@test.com'));
-        assert.ok(envContent.includes('DB_PASSWORD=tok123'));
+        // No token on disk: the app mints a short-lived credential at runtime from the metadata.
+        assert.ok(!envContent.includes('DATABASE_URL='), 'no baked-in DATABASE_URL');
+        assert.ok(!envContent.includes('DB_PASSWORD='), 'no persisted DB_PASSWORD');
+        assert.ok(!envContent.includes('tok123'), 'the minted token is never written');
         // Preserves existing keys
         assert.ok(envContent.includes('LAKEBASE_PROJECT_ID=proj123'));
         // Spring vars NOT in .env (only in application-local.properties for Java)
@@ -223,6 +226,7 @@ describe('Config Utilities', () => {
         const propsContent = fs.readFileSync(path.join(tmp, 'application-local.properties'), 'utf-8');
         assert.ok(propsContent.includes('spring.datasource.url='));
         assert.ok(propsContent.includes('spring.datasource.username=user@test.com'));
+        assert.ok(!propsContent.includes('spring.datasource.password'), 'no persisted password (runtime minting)');
       } finally {
         fs.rmSync(tmp, { recursive: true });
       }
@@ -241,6 +245,27 @@ describe('Config Utilities', () => {
         assert.ok(!content.includes('old-branch'));
         assert.ok(content.includes('LAKEBASE_HOST=new-host'));
         assert.ok(content.includes('OTHER=keep'));
+      } finally {
+        fs.rmSync(tmp, { recursive: true });
+      }
+    });
+
+    it('purges a legacy baked-in DATABASE_URL / DB_PASSWORD credential on switch', () => {
+      const tmp = path.join('/tmp', `ws-${Date.now()}`);
+      fs.mkdirSync(tmp, { recursive: true });
+      fs.writeFileSync(
+        path.join(tmp, '.env'),
+        'LAKEBASE_PROJECT_ID=p\nDATABASE_URL=postgresql://u:staletok@old-host:5432/db?sslmode=require\nDB_PASSWORD=staletok\nOTHER=keep\n',
+      );
+      (vscode.workspace as any).workspaceFolders = [{ uri: { fsPath: tmp } }];
+
+      try {
+        updateEnvConnection({ host: 'new-host', branchId: 'new-branch', username: 'u', password: 'freshtok' });
+        const content = fs.readFileSync(path.join(tmp, '.env'), 'utf-8');
+        assert.ok(!content.includes('staletok'), 'the stale token is purged');
+        assert.ok(!content.includes('freshtok'), 'the fresh token is not written');
+        assert.ok(!/^DATABASE_URL=/m.test(content) && !/^DB_PASSWORD=/m.test(content));
+        assert.ok(content.includes('LAKEBASE_PROJECT_ID=p') && content.includes('OTHER=keep'));
       } finally {
         fs.rmSync(tmp, { recursive: true });
       }
@@ -268,8 +293,8 @@ describe('Config Utilities', () => {
           assert.ok(!/^[A-Za-z_][A-Za-z0-9_]*=\s*#/.test(line), `unsourceable line in .env: ${line}`);
         }
         // The keys are emitted EMPTY (valid to source), not as a #-string.
-        assert.ok(/^DATABASE_URL=\s*$/m.test(envContent), 'DATABASE_URL should be empty, not a #-string');
-        assert.ok(!/DATABASE_URL=#/.test(envContent), 'DATABASE_URL must never be a "#..." value');
+        assert.ok(/^LAKEBASE_HOST=\s*$/m.test(envContent), 'LAKEBASE_HOST should be empty, not a #-string');
+        assert.ok(!/LAKEBASE_HOST=#/.test(envContent), 'LAKEBASE_HOST must never be a "#..." value');
 
         // The exact reported failure mode: the file must source cleanly under set -e.
         execSync(`bash -c 'set -e; set -a; source "${envPath}"'`, { stdio: 'pipe' });
