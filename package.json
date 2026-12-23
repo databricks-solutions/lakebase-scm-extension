@@ -1656,7 +1656,7 @@
     "adm-zip": "^0.5.17",
     "command-exists": "^1.2.9",
     "find-java-home": "^2.0.0",
-    "octokit": "^5.0.5",
+    "octokit": "^5.0.7",
     "pg": "^8.20.0",
     "tar": "^7.5.15",
     "tree-kill": "^1.2.2",
