@@ -2,7 +2,22 @@
 
 ## 0.7.6 (2026-12-22)
 
-Branch-switch `.env` fix: no database token is written to disk.
+Repoint to `@databricks-solutions/lakebase-scm-utils` **0.3.22** (from 0.3.8), and a branch-switch `.env` fix:
+no database token is written to disk.
+
+- **scm-utils 0.3.8 -> 0.3.22.** The extension scaffolds projects from the scm-utils it bundles
+  (`scaffoldAll`, `deployWorkflows`, `deployScripts`, `installHooks`, `createProject`), so projects it creates
+  now get the current templates: `run-tests.sh` with feature-scoped runs (`SFTDD_SCOPE_FILES`) and a CI-faithful
+  schema reset; an absolute `core.hooksPath` so the post-checkout hook fires in a linked worktree; clearer
+  `flyway-migrate.sh` failures (a deleted branch is named as the cause); the CI workflows' npm-proxy probe as a
+  ranged GET; the scaffolded app's `/health` `serve_id`, capture/conftest fixes and the "Made with Consort"
+  footer. Runtime calls pick up the 0.3.9-0.3.22 fixes too: `createLongRunningBranch` retries transient git
+  network failures; the Databricks CLI wrapper masks DSN passwords, allows 120 s for a paired-branch checkout,
+  honours the project database on promote, and tags Consort traffic in the SDK user-agent; promote and
+  migration helpers carry the parent-sync and resumable-promotion fixes. See the scm-utils CHANGELOG for the
+  full list.
+- **Smaller package.** scm-utils no longer depends on the unused `@databricks/appkit`, so the `.vsix` drops from
+  ~64 MB to ~23 MB (about 21,000 fewer files) with nothing the extension uses removed.
 
 - **Switching branches writes only the connection metadata to `.env`, never a token.** The extension's `.env` update now mirrors `post-checkout.sh`: it writes `LAKEBASE_HOST`, `LAKEBASE_BRANCH_ID`, `LAKEBASE_ENDPOINT`, `DB_USERNAME`, and the database name, and strips any `DATABASE_URL` / `DB_PASSWORD`. A baked-in `DATABASE_URL` carried a Lakebase token that expires within the hour, and because the scaffolded app loads `.env` with override, it shadowed the app's runtime credential minting and the ephemeral verify database, so tests and the served app hit the wrong branch or failed auth after the token expired. The Java `application-local.properties` likewise carries no password (the app mints one at runtime).
 - **The "already synced" check keys on the branch metadata.** The skip-a-redundant-rewrite check now matches `LAKEBASE_BRANCH_ID` + `LAKEBASE_HOST` instead of requiring a `postgresql://` `DATABASE_URL`, which the hook never writes; it was always false, so every switch re-wrote `.env`.
